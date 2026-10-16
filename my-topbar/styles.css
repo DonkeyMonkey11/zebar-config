@@ -95,8 +95,9 @@ body,
   padding: 4px 1.5vw;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid rgba(255 255 255 / 6%);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  border: 1px solid rgba(180 190 254 / 16%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%),
+    0 0 0 1px rgba(180 190 254 / 6%);
 }
 
 .left,
