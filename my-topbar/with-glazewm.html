@@ -120,7 +120,7 @@
               .catch(() => {});
           }
           checkUpdates();
-          const id = setInterval(checkUpdates, 300000); // 5 min
+          const id = setInterval(checkUpdates, 60000); // 1 min
           return () => clearInterval(id);
         }, []);
 
@@ -565,7 +565,10 @@
               <div
                 className="update-bell"
                 title={hasUpdates ? 'Atualizações pendentes' : 'Sistema atualizado'}
-                onClick={() => output.glazewm?.runCommand('shell-exec ms-settings:windowsupdate')}
+                onClick={() => {
+                  output.glazewm?.runCommand('shell-exec ms-settings:windowsupdate');
+                  fetch('http://localhost:6127/refresh').catch(() => {});
+                }}
               >
                 <i
                   className="nf nf-md-bell"

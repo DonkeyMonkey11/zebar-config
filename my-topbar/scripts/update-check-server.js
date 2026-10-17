@@ -9,7 +9,8 @@ const PORT = 6127;
 const CHECK_SCRIPT = path.join(__dirname, 'check-windows-updates.ps1');
 const LOG_FILE = path.join(__dirname, 'update-check-server.log');
 
-const CHECK_INTERVAL_MS = 1800000; // 30 min
+const CHECK_INTERVAL_MS = 1800000; // 30 min (quando nao ha updates)
+const QUICK_INTERVAL_MS = 60000;   // 1 min (quando ha updates, limpa o sino rapido)
 const RETRY_DELAY_MS = 60000;      // 1 min, em caso de falha
 const MAX_FAILURES = 3;            // apos isso, desliga o sininho
 
@@ -23,6 +24,10 @@ function log(msg) {
   try {
     fs.appendFileSync(LOG_FILE, line + '\n');
   } catch (e) {}
+}
+
+function scheduleNext(delay) {
+  setTimeout(checkUpdates, delay);
 }
 
 function checkUpdates() {
@@ -49,7 +54,7 @@ function checkUpdates() {
         }
 
         busy = false;
-        setTimeout(checkUpdates, RETRY_DELAY_MS);
+        scheduleNext(RETRY_DELAY_MS);
         return;
       }
 
@@ -57,16 +62,23 @@ function checkUpdates() {
       hasUpdates = (stdout || '').trim().toLowerCase() === 'true';
       log(`Checagem OK -> hasUpdates=${hasUpdates}`);
       busy = false;
+      scheduleNext(hasUpdates ? QUICK_INTERVAL_MS : CHECK_INTERVAL_MS);
     }
   );
 }
 
 checkUpdates();
-setInterval(checkUpdates, CHECK_INTERVAL_MS);
 
 http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.setHeader('Content-Type', 'application/json');
+
+  // GET /refresh forca uma re-checagem imediata (ex.: apos o usuario clicar
+  // no sino e atualizar o Windows, para limpar a bolinha sem esperar o timer).
+  if (req.url && String(req.url).includes('refresh')) {
+    checkUpdates();
+  }
+
   res.end(JSON.stringify({ hasUpdates }));
 }).listen(PORT, 'localhost');
