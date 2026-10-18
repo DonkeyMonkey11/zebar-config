@@ -64,3 +64,19 @@ powershell -ExecutionPolicy Bypass -File C:\Users\Rodrigo\.glzr\zebar\my-topbar\
 Isso religa o auto-hide da taskbar nativa (forçando o Windows a liberar a
 área de trabalho presa) e manda o GlazeWM redesenhar as janelas. Detalhes da
 causa no cabeçalho do próprio script.
+
+### Botao Iniciar perde o logo apos atualizacao do Windows (builds 26H2+)
+
+Se depois de um winget update --all ou atualizacao do Windows o logo
+personalizado do botao Iniciar voltar a ser o do Windows, o seletor XAML
+usado pelo windows-11-taskbar-styler mudou. Nos builds 26H2+ e preciso
+adicionar um segmento Grid > entre Taskbar.TaskListButtonPanel e o filho.
+O registro corrigido esta exportado em windhawk/taskbar-styler-settings.reg.
+
+Seletores atuais (chave HKLM:\SOFTWARE\Windhawk\Engine\Mods\windows-11-taskbar-styler\Settings):
+- controlStyles[0].target = ...StartButton] > Taskbar.TaskListButtonPanel > Grid > Border#BackgroundElement
+- controlStyles[1].target = ...StartButton] > Taskbar.TaskListButtonPanel > Grid > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon
+
+Para restaurar rapido, importe windhawk/taskbar-styler-settings.reg
+(elevado) e reinicie o explorer. Os PNGs do logo e da lupa estao em assets/.
+

@@ -5,6 +5,10 @@
   },
   "id": "{BB5ADD4F-EB46-47DD-8A90-113896F520E4}",
   "mods": {
+    "action-center-active-display": {
+      "latestVersion": "1.1.1",
+      "version": "1.1.1"
+    },
     "custom-corner-radius": {
       "latestVersion": "1.3",
       "version": "1.3"
@@ -14,20 +18,36 @@
       "version": "1.4.2"
     },
     "explorer-details-better-file-sizes": {
-      "latestVersion": "1.5.1",
-      "version": "1.5.1"
+      "latestVersion": "1.6",
+      "version": "1.6"
+    },
+    "file-operation-styler": {
+      "latestVersion": "1.2.0",
+      "version": "1.2.0"
     },
     "icon-resource-redirect": {
       "latestVersion": "1.3",
       "version": "1.3"
     },
+    "instant-taskbar-thumbnail-previews": {
+      "latestVersion": "1.1.0",
+      "version": "1.1.0"
+    },
     "internet-status-indicator": {
       "latestVersion": "0.8.4",
       "version": "0.8.4"
     },
+    "mac-magnifying-cursor": {
+      "latestVersion": "1.4.7",
+      "version": "1.4.7"
+    },
     "macos-minimize-animation": {
-      "latestVersion": "3.1.5",
-      "version": "3.1.5"
+      "latestVersion": "3.1.6",
+      "version": "3.1.6"
+    },
+    "notifications-placement": {
+      "latestVersion": "1.2.4",
+      "version": "1.2.4"
     },
     "pinned-only-on-start-menu": {
       "latestVersion": "1.0.1",
@@ -61,21 +81,9 @@
       "latestVersion": "1.10",
       "version": "1.10"
     },
-    "action-center-active-display": {
-      "version": "1.1.1",
-      "latestVersion": "1.1.1"
-    },
-    "notifications-placement": {
-      "version": "1.2.4",
-      "latestVersion": "1.2.4"
-    },
-    "instant-taskbar-thumbnail-previews": {
-      "version": "1.0.0",
-      "latestVersion": "1.0.0"
-    },
-    "mac-magnifying-cursor": {
-      "version": "1.4.7",
-      "latestVersion": "1.4.7"
+    "taskbar-icon-separators": {
+      "version": "1.0.33",
+      "latestVersion": "1.0.33"
     }
   },
   "os": "10.0.26200"
